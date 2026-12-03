@@ -26,6 +26,8 @@ DEFAULT_BOOTSTRAP_PACKAGES = ["pip-system-certs>=4.0,<5.0"]
 BOOTSTRAP_COMPLETE_MARKER = ".bootstrap-complete"
 VENV_PYTHON_VERSION_MARKER = ".python_version"
 MIN_PIP_VERSION = "26.2.2"
+# Installed independent of bootstrap_packages: older certifi trusts the compromised emSign root
+CERTIFI_REQUIREMENT = "certifi>=2026.10.19"
 
 
 def get_bootstrap_script() -> Path:
@@ -83,6 +85,8 @@ class BootstrapConfig:
             f"python={python_major_minor}",
             f"manager={self.package_manager}",
             f"packages={sorted(self.bootstrap_packages)}",
+            # A new floor creates a new environment instead of rebuilding one that older releases still use
+            f"certifi={CERTIFI_REQUIREMENT}",
         ]
         content = "|".join(str(component) for component in components)
         return hashlib.sha256(content.encode()).hexdigest()[:12]
@@ -506,7 +510,7 @@ class CreateBootstrapEnvironment(Runnable):
                 bootstrap_venv.pip_configure(index_url=pypi_source.url, verify_ssl=True)
 
             # Build pip install arguments
-            packages_to_install = [self.config.package_manager, *self.config.bootstrap_packages]
+            packages_to_install = [self.config.package_manager, *self.config.bootstrap_packages, CERTIFI_REQUIREMENT]
             pip_args = ["install", *packages_to_install]
 
             logger.info(f"Installing bootstrap packages: {packages_to_install}")
