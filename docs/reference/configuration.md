@@ -190,7 +190,7 @@ Prefer `python_version` over `python_executable`. The bootstrap environment is c
 ```
 
 ```{important}
-The bootstrap stops if the selected Python bundles a pip older than 26.2.2 in `ensurepip`. Older pip trusts the emSign root certificate that was removed after the [eMudhra/emSign CA incident](https://discuss.python.org/t/information-for-python-users-regarding-emudhra-emsign-ca-certificate-security-incident/109576). The python.org releases 3.13.17+ and 3.14.10+ bundle a fixed pip; no python.org 3.11 or 3.12 release does yet.
+The bootstrap stops if the selected Python bundles a pip older than 26.2.2 in `ensurepip`. Older pip trusts the emSign root certificate that was removed after the [eMudhra/emSign CA incident](https://discuss.python.org/t/information-for-python-users-regarding-emudhra-emsign-ca-certificate-security-incident/109576). The python.org releases 3.13.17+ and 3.14.10+ bundle a fixed pip; no python.org 3.11 or 3.12 release does yet. The bootstrap environment always gets `certifi>=2026.10.19`, also when `bootstrap_packages` is set.
 ```
 
 #### Without a bootstrap environment

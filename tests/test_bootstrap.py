@@ -6,6 +6,7 @@ from unittest.mock import Mock, call, patch
 import pytest
 
 from pypeline.bootstrap.run import (
+    CERTIFI_REQUIREMENT,
     BootstrapConfig,
     CreateBootstrapEnvironment,
     CreateVirtualEnvironment,
@@ -344,3 +345,25 @@ def test_main_requires_fixed_pip_in_ensurepip(tmp_path: Path, bundled_pip_versio
         assert main() == expected_exit_code
 
     assert execute.called == (expected_exit_code == 0)
+
+
+def test_create_bootstrap_environment_installs_certifi_floor_with_custom_packages(tmp_path: Path) -> None:
+    config = BootstrapConfig(bootstrap_packages=["truststore"], bootstrap_cache_dir=tmp_path / "bootstrap_cache")
+    bootstrap_env = CreateBootstrapEnvironment(config, tmp_path)
+
+    with (
+        patch("pypeline.bootstrap.run.venv.create"),
+        patch("pypeline.bootstrap.run.VirtualEnvironment.pip") as pip,
+    ):
+        bootstrap_env.run()
+
+    assert CERTIFI_REQUIREMENT in pip.call_args.args[0]
+
+
+def test_bootstrap_env_hash_changes_with_certifi_floor() -> None:
+    config = BootstrapConfig(python_version="3.13")
+
+    with patch("pypeline.bootstrap.run.CERTIFI_REQUIREMENT", "certifi>=2000.1.1"):
+        old_hash = config.compute_bootstrap_env_hash()
+
+    assert config.compute_bootstrap_env_hash() != old_hash
