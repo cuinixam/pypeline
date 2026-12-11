@@ -274,7 +274,7 @@ def test_poks_install_uses_an_output_folder_named_after_the_configured_manifest(
     assert optional.output_dir == default.output_dir / "tools" / "poks-optional"
 
 
-@pytest.mark.parametrize("manifest_file", ["../poks.json", Path.cwd().anchor + "poks.json"])
+@pytest.mark.parametrize("manifest_file", ["../poks.json", "/poks.json", Path.cwd().anchor + "poks.json"])
 def test_poks_install_rejects_a_manifest_file_outside_the_project(tmp_path: Path, manifest_file: str) -> None:
     with pytest.raises(UserNotificationException, match="manifest_file"):
         PoksInstall(ExecutionContext(project_root_dir=tmp_path), "install", {"manifest_file": manifest_file})

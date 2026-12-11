@@ -326,7 +326,7 @@ def test_west_install_uses_an_output_folder_named_after_the_configured_manifest(
     assert step.get_id() == "WestInstall"
 
 
-@pytest.mark.parametrize("manifest_file", ["../west.yaml", Path.cwd().anchor + "west.yaml"])
+@pytest.mark.parametrize("manifest_file", ["../west.yaml", "/west.yaml", Path.cwd().anchor + "west.yaml"])
 def test_west_install_rejects_a_manifest_file_outside_the_project(west_execution_context: Mock, manifest_file: str) -> None:
     with pytest.raises(UserNotificationException, match="manifest_file"):
         WestInstall(west_execution_context, "group_name", {"manifest_file": manifest_file})
