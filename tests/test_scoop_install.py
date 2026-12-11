@@ -310,7 +310,7 @@ def test_scoop_install_uses_an_output_folder_named_after_the_configured_manifest
     assert default.get_config() is None
 
 
-@pytest.mark.parametrize("manifest_file", ["../scoopfile.json", Path.cwd().anchor + "scoopfile.json"])
+@pytest.mark.parametrize("manifest_file", ["../scoopfile.json", "/scoopfile.json", Path.cwd().anchor + "scoopfile.json"])
 def test_scoop_install_rejects_a_manifest_file_outside_the_project(tmp_path: Path, manifest_file: str) -> None:
     with pytest.raises(UserNotificationException, match="manifest_file"):
         ScoopInstall(ExecutionContext(project_root_dir=tmp_path), "install", {"manifest_file": manifest_file})

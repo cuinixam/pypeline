@@ -9,8 +9,9 @@ from py_app_dev.core.exceptions import UserNotificationException
 from py_app_dev.core.logging import logger
 
 from ..domain.execution_context import ExecutionContext
-from ..domain.pipeline import PipelineStep, manifest_output_subdir
+from ..domain.pipeline import PipelineStep
 from ..main import package_version_file
+from .manifest import manifest_output_subdir
 
 
 @dataclass

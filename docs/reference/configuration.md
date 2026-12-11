@@ -302,6 +302,7 @@ Dependencies are read from `poks.json` in the project root, or from `manifest_fi
 ```
 
 - A step with `manifest_file` keeps its run record and generated files in a subfolder named after the manifest (`build/scoopfile-optional/` here), so the two steps do not overwrite each other's files and each one is skipped when its manifest has not changed. A step without `manifest_file` keeps its usual folder.
+- A `WestInstall` step that already had `manifest_file` moves its files into that subfolder (`build/deps/west/` for `deps/west.yaml`) and runs once more after the upgrade. The old `build/west.yaml`, `build/west_install_result.json` and `build/WestInstall_<hash>.deps.json` can be deleted.
 - `manifest_file` must be a relative path inside the project.
 - A configured `manifest_file` that does not exist stops the step with an error. Without `manifest_file`, a missing default manifest means there is nothing to install.
 - Manifests that earlier steps register in the data registry are merged into every step of that class, whichever manifest it reads.
